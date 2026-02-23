@@ -1,0 +1,147 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #e8a392;
+}
+
+.layout {
+    display: flex;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 260px;
+    background: white;
+    border: 1px solid rgb(70, 64, 64);
+    box-shadow: #484646;
+    color: rgb(26, 95, 34);
+    padding: 30px;
+    text-align: center;
+    height: 600px;
+}
+
+.progress-ring {
+    position: relative;
+    margin: 20px auto;
+}
+
+.progress-ring svg {
+    transform: rotate(-90deg);
+}
+
+.bg {
+    fill: none;
+    stroke: #c4b7b7;
+    stroke-width: 10;
+}
+
+.progress {
+    fill: none;
+    stroke: #f1f5f1;
+    stroke-width: 10;
+    stroke-dasharray: 377;
+    transition: stroke-dashoffset 1s ease;
+}
+
+.percentage {
+    position: absolute;
+    top: 45px;
+    left: 0;
+    right: 0;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Main */
+
+.main {
+    flex: 1;
+    padding: 30px;
+}
+
+.card {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid black;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 25px rgba(14, 0, 0, 0.05);
+}
+
+input, select {
+    padding: 10px;
+    margin-right: 10px;
+    border-radius: 6px;
+    border: 1px solid #484646;
+    background-color: #e9d8d8;
+    color: black;
+}
+
+button {
+    padding: 10px 15px;
+    border: 1px solid black;
+    border-radius: 6px;
+    background: #937240;
+
+    color: white;
+}
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+    background: #eeeeee;
+}
+
+.completed {
+    text-decoration: line-through;
+    background: #e8f5e9;
+}
+
+.badge {
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-left: 10px;
+}
+
+.high { background: #ffebee; color: #c62828; }
+.medium { background: #fff8e1; color: #f57f17; }
+.low { background: #e0f7fa; color: #006064; }
+
+.complete-btn {
+    background: #4caf50;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.done {
+    color: green;
+    font-weight: bold;
+}
+
+/* Performance */
+
+.performance {
+    display: flex;
+    gap: 15px;
+}
+
+.stat {
+    flex: 1;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.yellow { background: #e8cb6a; }
+.green { background: #80e989; }
+.cyan { background: #9fe6f0; }

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Intelligence Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Dashboard</h2>
+        <div class="progress-ring">
+            {% set offset = 377 - (377 * overall_percent / 100) %}
+
+            <svg width="140" height="140">
+                <circle cx="70" cy="70" r="60" class="bg"/>
+                <circle cx="70" cy="70" r="60"
+                    class="progress"
+                    stroke-dashoffset="{{ offset }}" />
+            </svg>
+
+            <div class="percentage">{{ overall_percent }}%</div>
+        </div>
+        <p>Overall Completion</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <!-- Add Task -->
+        <div class="card">
+            <h3>Add Task</h3>
+            <form action="/add" method="POST">
+                <input type="text" name="title" placeholder="Task..." required>
+
+                <select name="priority">
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <button>Add</button>
+            </form>
+        </div>
+
+        <!-- Task List -->
+        <div class="card">
+            <h3>Your Tasks</h3>
+
+            {% for task in tasks %}
+                <div class="task {% if task[4] == 1 %}completed{% endif %}">
+                    <div>
+                        <span>{{ task[1] }}</span>
+                        <span class="badge {{ task[2]|lower }}">{{ task[2] }}</span>
+                    </div>
+
+                    {% if task[4] == 0 %}
+                        <a href="/complete/{{ task[0] }}" class="complete-btn">✓</a>
+                    {% else %}
+                        <span class="done">Done</span>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Performance -->
+        <div class="card performance">
+            <div class="stat yellow">Today: {{ daily_percent }}%</div>
+            <div class="stat green">Week: {{ weekly_percent }}%</div>
+            <div class="stat cyan">Month: {{ monthly_percent }}%</div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

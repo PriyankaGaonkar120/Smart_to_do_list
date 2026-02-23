@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Student Life</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="app-container">
+
+    <header>
+        <h1>🎓 Smart Student Life</h1>
+        <p>AI-powered academic intelligence system</p>
+    </header>
+
+    <section class="input-section">
+        <form method="POST">
+            <input type="text" name="task" placeholder="Enter your task..." required>
+            <button type="submit">+ Add Task</button>
+        </form>
+    </section>
+
+    {% if tasks %}
+    <section class="tasks-section">
+        <h2>Your Tasks</h2>
+
+        <div class="task-grid">
+            {% for t in tasks %}
+            <div class="task-card">
+                <h3>{{ t.task }}</h3>
+                <p><strong>Priority:</strong> {{ t.priority }}</p>
+                <p><strong>Category:</strong> {{ t.category }}</p>
+                <p><strong>Stress:</strong> {{ t.stress }}</p>
+                <p class="focus-plan">{{ t.focus_plan }}</p>
+
+                <a href="{{ url_for('delete_task', index=loop.index0) }}">
+                    <button class="delete-btn">Delete</button>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="clear-btn-container">
+            <a href="{{ url_for('clear_tasks') }}">
+                <button class="clear-btn">Clear All</button>
+            </a>
+        </div>
+    </section>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
